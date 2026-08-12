@@ -16,6 +16,16 @@ import { OAuthButton } from './ui/oauth-button';
         <p class="text-slate-500 font-light">Enter your details to access your account</p>
       </div>
 
+      <div class="p-4 bg-indigo-50 dark:bg-indigo-500/10 rounded-xl border border-indigo-100 dark:border-indigo-500/20 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-400 mb-0.5">Demo Account</p>
+          <p class="text-sm text-indigo-600 dark:text-indigo-300 font-medium">demo&#64;orita.com</p>
+        </div>
+        <button type="button" (click)="fillDemo()" class="text-[10px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 bg-white dark:bg-indigo-900/50 px-3 py-2 rounded-lg border border-indigo-200 dark:border-indigo-500/30 hover:bg-indigo-100 dark:hover:bg-indigo-500/50 transition-colors shadow-sm">
+          Auto-fill
+        </button>
+      </div>
+
       <app-oauth-button provider="Google"></app-oauth-button>
 
       <div class="flex items-center gap-4 text-slate-300 dark:text-slate-600 my-2">
@@ -104,8 +114,20 @@ export class SignIn {
     // Simulate API call
     setTimeout(() => {
       this.loading.set(false);
-      // We would navigate to intended destination here
-      // this.router.navigate(['/']);
-    }, 1500);
+      
+      // Demo credential check
+      if (this.email() === 'demo@orita.com' && this.password() === 'password123') {
+        this.router.navigate(['/dashboard']);
+      } else {
+        this.passwordError.set('Invalid credentials. Please use the demo account.');
+      }
+    }, 800);
+  }
+
+  fillDemo() {
+    this.email.set('demo@orita.com');
+    this.password.set('password123');
+    this.emailError.set('');
+    this.passwordError.set('');
   }
 }

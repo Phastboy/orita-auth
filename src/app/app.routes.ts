@@ -7,6 +7,14 @@ export const routes: Routes = [
     pathMatch: 'full'
   },
   {
+    path: 'dashboard',
+    loadComponent: () => import('./dashboard').then(m => m.Dashboard)
+  },
+  {
+    path: 'settings',
+    loadComponent: () => import('./settings').then(m => m.Settings)
+  },
+  {
     path: 'auth',
     loadComponent: () => import('./auth/auth-shell').then(m => m.AuthShell),
     children: [
