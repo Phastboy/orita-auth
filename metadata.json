@@ -1,0 +1,6 @@
+{
+  "name": "Oríta Auth",
+  "description": "A polished authentication frontend for the Oríta discovery platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
